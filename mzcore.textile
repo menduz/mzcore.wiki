@@ -1,6 +1,7 @@
-# Clases
-## Creación de clases:
-`(function(){
+<h1>Clases</h1>
+<h2>Creación de clases:</h2>
+<pre><code>
+(function(){
     function MiClase(){
         //Métodos y propiedades estáticas PRIVADAS, declaradas con var
         var contadorInstancias = 0;
@@ -58,4 +59,5 @@
 
     var hija = new mz.ClaseHija("Hola mundo");
     hija.show();
-})();`
+})();
+</code></pre>
