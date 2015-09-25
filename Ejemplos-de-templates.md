@@ -94,9 +94,7 @@ export class BackButton extends mz.Widget {
       super(rootNode, attr, children, a, b, scope);
       this.setUnwrapedComponent(true);
       this.startComponent `
-        <button onclick="{this.click}" class="btn">
-          Atrás
-        </button>
+        <button onclick="{this.click}" class="btn">Atrás</button>
       `;
     }
 
@@ -120,3 +118,26 @@ vista.appendTo("body");
 
 
 Se utiliza el decorador `@mz.Widget.RegisterComponent(nombreDelTag: string)` para definir el nombre del tag para este widget. Luego en otros lugares donde se utilicen templates y aparezca el tag `<back-button>` se iniciará ese componente.
+
+Se llama al método `this.setUnwrapedComponent(true)` para decirle al Widget que no tiene que envolver al elemento DOM en un tag del tipo `<back-button>`, en cambio deja al elemento que definimos en el template. En este caso `<button class="btn">Atrás</button>`. 
+Dandonos como resultado este HTML:
+
+
+this.setUnwrapedComponent(**`true`**):
+
+```html
+  <div> 
+    <h1>Sección 2</h1>
+    <button class="btn">Atrás</button>
+  </div>
+````
+
+this.setUnwrapedComponent(**`false`**) (también es el valor por defecto)
+```html
+  <div> 
+    <h1>Sección 2</h1>
+    <back-button>
+      <button class="btn">Atrás</button>
+    </back-button>
+  </div>
+````
