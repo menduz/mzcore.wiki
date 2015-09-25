@@ -59,7 +59,7 @@ Resultado esperado:
 
     <div>
       <div>
-        <input oplaceholder="Search..."/>
+        <input placeholder="Search..."/>
       </div>
       <ul>
         <li>
