@@ -15,6 +15,7 @@ class Buscador extends mz.widgets.BasePagelet {
   list = new mz.collection<IElementoEncontrado>();
 
   constructor(){
+    this.super();
     this.startComponent `
     <div>
       <div>
