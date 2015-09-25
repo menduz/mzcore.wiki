@@ -53,7 +53,7 @@ profileWidget.appendTo("body");
 
 ```
 
-### Actualizar contenido con variables locales
+## Actualizar contenido con variables locales
 
 
 ```typescript
@@ -76,7 +76,7 @@ theCounter.appendTo("body");
 
 ```
 
-### Crear un componente
+# Crear un componente
 
 ```typescript
 
@@ -119,18 +119,21 @@ vista.appendTo("body");
 
 Se utiliza el decorador `@mz.Widget.RegisterComponent(nombreDelTag: string)` para definir el nombre del tag para este widget. Luego en otros lugares donde se utilicen templates y aparezca el tag `<back-button>` se iniciará ese componente.
 
+### Método setUnwrapedComponent(unwrap: boolean = false) 
 Se llama al método `this.setUnwrapedComponent(true)` para decirle al Widget que no tiene que envolver al elemento DOM en un tag del tipo `<back-button>`, en cambio deja al elemento que definimos en el template. En este caso `<button class="btn">Atrás</button>`. 
 Dandonos como resultado este HTML:
-
 
 this.setUnwrapedComponent(**`true`**):
 
 ```html
   <div> 
     <h1>Sección 2</h1>
+<!-- inicio del widget -->
     <button class="btn">Atrás</button>
+<!-- fin del widget -->
   </div>
 ````
+_* Los comentarios HTML son sólo informativos_
 
 this.setUnwrapedComponent(**`false`**) (también es el valor por defecto)
 ```html
