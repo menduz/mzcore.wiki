@@ -76,5 +76,44 @@ theCounter.appendTo("body");
 
 ```
 
+### Crear un componente
 
+```typescript
 
+@mz.Widget.RegisterComponent("back-button")
+export class BackButton extends mz.Widget {
+
+    constructor(
+      rootNode: HTMLElement, 
+      attr: mz.Dictionary<any>, 
+      children: mz.IChildWidget[], 
+      extraTemplateParams: any, 
+      parentComponent: any, 
+      scope: any
+    ) {
+      super(rootNode, attr, children, a, b, scope);
+      this.setUnwrapedComponent(true);
+      this.startComponent `
+        <button onclick="{this.click}" class="btn">
+          Atrás
+        </button>
+      `;
+    }
+
+    click() {
+      if (app.routeHistory.length > 1)
+        history.back();
+      else
+        app.navigate('index');
+    }
+};
+
+var vista = new mz.widget.InlineTemplate(`
+  <div> 
+    <h1>Sección 2</h1>
+    <back-button />
+  </div>
+`);
+
+vista.appendTo("body");
+```
