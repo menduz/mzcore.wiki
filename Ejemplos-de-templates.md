@@ -91,7 +91,7 @@ export class BackButton extends mz.Widget {
       parentComponent: any, 
       scope: any
     ) {
-      super(rootNode, attr, children, a, b, scope);
+      super(rootNode, attr, children, extraTemplateParams, parentComponent, scope);
       this.setUnwrapedComponent(true);
       this.startComponent `
         <button onclick="{this.click}" class="btn">Atrás</button>
