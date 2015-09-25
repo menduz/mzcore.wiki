@@ -117,3 +117,6 @@ var vista = new mz.widget.InlineTemplate(`
 
 vista.appendTo("body");
 ```
+
+
+Se utiliza el decorador `@mz.Widget.RegisterComponent(nombreDelTag: string)` para definir el nombre del tag para este widget. Luego en otros lugares donde se utilicen templates y aparezca el tag `<back-button>` se iniciará ese componente.
