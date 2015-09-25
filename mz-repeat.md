@@ -28,6 +28,8 @@ class Buscador extends mz.widgets.BasePagelet {
       </mz-repeat>
     </div>
     `;
+
+
   }
 
   buscar(evt: mz.IMZComponentEvent){
@@ -49,6 +51,36 @@ class Buscador extends mz.widgets.BasePagelet {
     let elementoClickeado : IElementoEncontrado = evt.data;
     DataBase.delete(elementoClickeado.ID);
   }
+
+/**
+
+Resultado esperado:
+
+    <div>
+      <div>
+        <input oplaceholder="Search..."/>
+      </div>
+      <ul>
+        <li>
+          #1 - Aaaaaaa
+          <button>Eliminar</button>
+        </li>
+        <li>
+          #2 - Bbbbbbb
+          <button>Eliminar</button>
+        </li>
+        <li>
+          #3 - Ccccccc
+          <button>Eliminar</button>
+        </li>
+        <li>
+          #4 - Ddddddd
+          <button>Eliminar</button>
+        </li>
+      </ul>
+    </div>
+*/
+
 }
 ```
 
