@@ -1,4 +1,4 @@
-# Widget <mz-repeat>
+# Widget mz-repeat
 
 Es un componente que se usa para observar cambios en colecciones y generar los templates para cada uno.
 
