@@ -16,7 +16,15 @@ Esta técnica se utiliza para crear templates de **vista**, sólo se les puede a
   vista.setValues({
     NombreProducto: 'Bananas',
     Precio: 66
-  }); // --> <div class="texto-rojo">Bananas <b>$ 66.00</b></div>
+  }); 
+  // --> <div class="texto-rojo">Bananas <b>$ 66.00</b></div>
+
+
+  vista.set('Precio', 13);
+  // --> <div class="texto-verde">Bananas <b>$ 13.00</b></div>
+  //                       ^^^^^               ^^
+
+
 
 ```
 
@@ -39,4 +47,34 @@ class Profile extends mz.widgets.BasePagelet {
      // document.location = 'profile/edit';
   }
 }
+
+let profileWidget = new Profile();
+profileWidget.appendTo("body");
+
 ```
+
+### Actualizar contenido con variables locales
+
+
+```typescript
+class Counter extends mz.widgets.BasePagelet {
+
+  // declaramos la propiedad 'Segundos' de la clase y la adornamos con @mz.MVCObject.proxy, 
+  // esto permite escuchar los cambios que se le hacen a la prop reemplazando la por getters y setters
+  @mz.MVCObject.proxy
+  Segundos: number;
+
+  constructor(){
+    this.startComponent `<span>Segundos: {Segundos}</span>`;
+    this.Segundos = 0;
+    setInterval(() => this.Segundos++, 1000);
+  }
+}
+
+let theCounter = new Counter();
+theCounter.appendTo("body");
+
+```
+
+
+
