@@ -16,6 +16,7 @@ class Buscador extends mz.widgets.BasePagelet {
 
   constructor(){
     this.startComponent `
+    <div>
       <div>
         <input onchange="{this.buscar}" placeholder="Search..."/>
       </div>
@@ -25,6 +26,7 @@ class Buscador extends mz.widgets.BasePagelet {
           <button onclick="{this.eliminarElemento}">Eliminar</button>
         </li>
       </mz-repeat>
+    </div>
     `;
   }
 
