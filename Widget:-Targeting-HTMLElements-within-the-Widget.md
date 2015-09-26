@@ -19,8 +19,7 @@ class Profile extends mz.widgets.BasePagelet /* which also extends mz.Widget */ 
   }
 
   someAction(){
-    // targeting Raphael to a div
-    var raphael = new Raphael(this.find('.raphael')[0]);
+    let raphael = new Raphael(this.find('.raphael')[0]);
   }
 }
 ```
