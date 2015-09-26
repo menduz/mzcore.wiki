@@ -70,11 +70,14 @@ We can detect changes in attributtes
     }
 
 // lets create a instance of a widget using our <fa> component
-var view = new mz.widget.InlineTemplate(`<h1><fa icon="{outsideIcon}" /> Sección 2</h1></div>`);
+var view = new mz.widget.InlineTemplate(
+  `<h1><fa icon="{outsideIcon}" /> Sección 2</h1></div>`
+);
 
 // now we change the 'outsideIcon' prop of our view
-// On the <fa icon="{outsideIcon}" /> an expression was used. {outsideIcon}
-// that expression will redirect our change directly to the "icon" attr of the component <fa>
+// On the <fa icon="{outsideIcon}" /> an expression was used in the 'icon' attr.
+// that expression will redirect our change directly to the 
+// "icon" attr of the component <fa>
 // and then the icon would be changed
 view.set('outsideIcon', 'check');
 
