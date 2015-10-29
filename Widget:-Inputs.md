@@ -61,7 +61,9 @@ class MoneyWidget extend mz.widgets.BasePagelet {
     <option value="">- None -</option>
     <option value="1">First</option>
     <option value="2">Second</option>
-  </select> {this.selectedOption}
+  </select> 
+  
+  {this.selectedOption}
 </div>
 `)
 class MoneyWidget extend mz.widgets.BasePagelet {
@@ -69,7 +71,45 @@ class MoneyWidget extend mz.widgets.BasePagelet {
   selectedOption: string;
 
   selectorChanged(){
-    this.amount = e.$element.val();
+    this.selectedOption = e.$element.val();
+  }
+}
+```
+
+
+
+## Populating selects using mz-repeat
+
+```typescript
+
+@mz.Widget.Template(`
+<div>
+  <mz-repeat onchange="{this.selectorChanged}" tag="select" list="{this.lista}">
+    <option value="{scope.id}">{scope.name}</option>
+  </mz-repeat> 
+
+  {this.selectedOption}
+</div>
+`)
+class MoneyWidget extend mz.widgets.BasePagelet {
+  @mz.MVCObject.proxy
+  selectedOption: string;
+
+  @mz.MVCObject.proxy
+  lista: mz.collection<any>;
+
+  constructor(){
+    super();
+    this.lista = new mz.collection;
+    this.addRange([
+      { id: 1, name: 'First item' },
+      { id: 2, name: 'Second item' },
+      { id: 3, name: 'Third item' }
+    ]);
+  }
+
+  selectorChanged(){
+    this.selectedOption = e.$element.val();
   }
 }
 ```
