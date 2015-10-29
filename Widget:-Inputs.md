@@ -33,7 +33,7 @@ class MoneyWidget extends mz.widgets.BasePagelet {
 @mz.Widget.Template(`
 <div>
   <input type="int" onchange="{this.amountChanged}" />
-  <button onclick="{this.sendElements}">Send {this.amount}</button>
+  <button onclick="{this.setInputValue}">Set value to 0</button>
 </div>
 `)
 class MoneyWidget extends mz.widgets.BasePagelet {
@@ -42,7 +42,7 @@ class MoneyWidget extends mz.widgets.BasePagelet {
 
   theInput: mz.Widget;
 
-  sendElements(){
+  setInputValue(){
    this.theInput.DOM.val(0);
   }
 
