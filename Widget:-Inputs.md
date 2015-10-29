@@ -1,10 +1,10 @@
-## Leer un input:
+## Read input value
 
 ```typescript
 
 @mz.Widget.Template(`
 <div>
-  <input type="int" onchange="{this.amountChanged}" />
+  <input type="int" onchange="{this.amountChanged}" class="the-input" />
   <button onclick="{this.sendElements}">Send {this.amount}</button>
 </div>
 `)
@@ -12,19 +12,21 @@ class MoneyWidget extends mz.widgets.BasePagelet {
   @mz.MVCObject.proxy
   amount: number;
 
+  // programatically read
   sendElements(){
-   
+    this.amount = parseInt( this.find('.the-input').val() );
   }
 
+  // event fired
   amountChanged(e: mz.IMZComponentEvent){
-    this.amount = parseInt(e.$element.val());
+    this.amount = parseInt( e.$element.val() );
   }
 }
 
 ```
 
 
-## Using named elements to read and write values
+## Using named elements
 
 ```typescript
 
