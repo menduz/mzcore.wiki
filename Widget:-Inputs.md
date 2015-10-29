@@ -8,7 +8,7 @@
   <button onclick="{this.sendElements}">Send {this.amount}</button>
 </div>
 `)
-class MoneyWidget extend mz.widgets.BasePagelet {
+class MoneyWidget extends mz.widgets.BasePagelet {
   @mz.MVCObject.proxy
   amount: number;
 
@@ -34,7 +34,7 @@ class MoneyWidget extend mz.widgets.BasePagelet {
   <button onclick="{this.sendElements}">Send {this.amount}</button>
 </div>
 `)
-class MoneyWidget extend mz.widgets.BasePagelet {
+class MoneyWidget extends mz.widgets.BasePagelet {
   @mz.MVCObject.proxy
   amount: number;
 
@@ -66,7 +66,7 @@ class MoneyWidget extend mz.widgets.BasePagelet {
   {this.selectedOption}
 </div>
 `)
-class MoneyWidget extend mz.widgets.BasePagelet {
+class MoneyWidget extends mz.widgets.BasePagelet {
   @mz.MVCObject.proxy
   selectedOption: string;
 
@@ -91,7 +91,7 @@ class MoneyWidget extend mz.widgets.BasePagelet {
   {this.selectedOption}
 </div>
 `)
-class MoneyWidget extend mz.widgets.BasePagelet {
+class MoneyWidget extends mz.widgets.BasePagelet {
   @mz.MVCObject.proxy
   selectedOption: string;
 
