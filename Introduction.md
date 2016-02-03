@@ -12,7 +12,7 @@ It's simple, you tap Cmd+S and your code is compiled, then you can try out your 
 
 ## Focus on easy learning
 
-Are you familiar with printing and HTML? ... We then have the job almost done
+Are you familiar with Typescript and HTML? ... We then have the job almost done
 
 Our crowd was familiar with C#, jQuery, plain HTML and <scripts>. Our business grew up, our products too, became more complex and almost impossible to maintain built on plains HTML and hardcoded scripts. But there was a problem: nobody ever used Angular, React, Ember or similar technology. Even Node.js.
 
