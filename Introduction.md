@@ -53,6 +53,8 @@ class HelloWorld extends mz.widgets.BasePagelet {
 new HelloWorld().appendTo('body');
 ```
 
+This snippet would append a `<div>Hello world!</div>` into the body.
+
 ## Auto Updated Clock
 
 ```typescript
@@ -70,6 +72,8 @@ class Clock extends mz.widgets.BasePagelet {
 new Clock().appendTo('body');
 ```
 
+Renders `<div>Time: Sun Feb 07 2016 17:11:03 GMT-0300 (ART)</div>` and update the time every 1 second
+
 ## Events
 
 ```typescript
@@ -77,7 +81,7 @@ new Clock().appendTo('body');
   <div>
     <button 
         onclick="{this.toggleColor}" 
-        style="{this.isRed ? 'red' : 'black'}">
+        style="color: {this.isRed ? 'red' : 'black'}">
            Toggle color!
     </button>
   </div>
@@ -92,6 +96,8 @@ class ColorTest extends mz.widgets.BasePagelet {
 }
 new ColorTest().appendTo('body');
 ```
+
+A button, when pressed toggle it's font color 
 
 ## Input's value
 
