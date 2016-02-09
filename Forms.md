@@ -1,3 +1,3 @@
-# mz-model
+# mz-model attribute
 
-# mz-input
+# <mz-input> component
