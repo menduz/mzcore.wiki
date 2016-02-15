@@ -1,61 +1,65 @@
-# Widget mz-repeat
+# `<mz-repeat>` component
 
-Es un componente que se usa para observar cambios en colecciones y generar los templates para cada uno.
+The mz-repat component instantiates it's content once per item in a collection. Each template instance has its own `scope`, which is a reference to the collection's object.
 
-Requiere utilizar colecciones como listas para observar los cambios.
+Inside the template you can use the `scope` accessor to read the state and generate the view.
+
+Changes on scope item are not observed directly, you should tell the collection that the item was updated via `collection.update(collection Item)` though.
+
+## User events
+
+Every user event (click, keypress, etc) inside a instantiated template emits a event of kind `IMZComponentEvent`, and the `scope` reference is stored on `event.data`
+
+## Search example
 
 ```typescript
-interface IElementoEncontrado {
-  Nombre: string;
+interface IFoundElement {
+  Name: string;
   ID: number;
 }
 
-class Buscador extends mz.widgets.BasePagelet {
-
-  list = new mz.collection<IElementoEncontrado>();
-
-  constructor(){
-    this.super();
-    this.startComponent `
+@mz.Widget.Template(`
     <div>
       <div>
-        <input onchange="{this.buscar}" placeholder="Search..."/>
+        <input onchange="{this.search}" placeholder="Search..."/>
       </div>
       <mz-repeat list="{this.list}" tag="ul">
         <li>
-          #{scope.ID} - {scope.Nombre}
-          <button onclick="{this.eliminarElemento}">Eliminar</button>
+          #{scope.ID} - {scope.Name}
+          <button onclick="{this.deleteItem}">Delete</button>
         </li>
       </mz-repeat>
     </div>
-    `;
+`)
+class Searcher extends mz.widgets.BasePagelet {
 
+  @mz.MVCObject.proxy
+  list = new mz.Collection<IFoundElement>();
 
-  }
+  search(evt: mz.IMZComponentEvent){
+     // evt.element stores the HTMLElement which triggered the event, in our case <input ... />
+     let searchTerm = evt.element.value;
 
-  buscar(evt: mz.IMZComponentEvent){
-     // En evt.$element esta el elemento jQuery que originó el evento, en nuestro caso <input ... />
-     let searchTerm = evt.$element.val();
-
-     // limpiamos la lista. 
+     // we clear the list
      this.list.clear();
 
-     // buscamos en la base de datos
+     // perform the search on a store
      DataBase.search(searchTerm, (results) => {
-       // cuando recibimos los resultados de búsqueda, los guardamos en la colección
+       // inject the results on this.list
        this.list.addRange(results);
      });
   }
 
-  eliminarElemento(evt: mz.IMZComponentEvent){
-    // en evt.data nos llega el scope del elemento que generó el evento
-    let elementoClickeado : IElementoEncontrado = evt.data;
-    DataBase.delete(elementoClickeado.ID);
+  deleteItem(evt: mz.IMZComponentEvent){
+    // In evt.data we have the object reference to the instantiated template's scope
+    let clickedElement : IFoundElement = evt.data;
+    this.list.remove(clickedElement);
+    DataBase.delete(clickedElement.ID);
   }
 
 /**
 
-Resultado esperado:
+Expected result:
 
     <div>
       <div>
@@ -64,19 +68,19 @@ Resultado esperado:
       <ul>
         <li>
           #1 - Aaaaaaa
-          <button>Eliminar</button>
+          <button>Delete</button>
         </li>
         <li>
           #2 - Bbbbbbb
-          <button>Eliminar</button>
+          <button>Delete</button>
         </li>
         <li>
           #3 - Ccccccc
-          <button>Eliminar</button>
+          <button>Delete</button>
         </li>
         <li>
           #4 - Ddddddd
-          <button>Eliminar</button>
+          <button>Delete</button>
         </li>
       </ul>
     </div>
@@ -84,7 +88,3 @@ Resultado esperado:
 
 }
 ```
-
-En los templates, dentro de los `<mz-repeat>` **`{scope}`** es una referencia al elemento iterado de la colección.
-
-Cuando dentro de un `<mz-repeat>` se dispara un evento, el elemento iterado se envia junto con los eventos en el campo `event.data`.
