@@ -1,1 +1,1 @@
-bb
+`mz.app.AppController` class provides a simple interface to make SPA with routing features.
