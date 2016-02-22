@@ -34,16 +34,14 @@ La diferencia entre `Widget` y `BasePagelet` es que uno puede ser utilizado como
 ### BasePagelet
 
 ```typescript
+@Profile.Template(`
+<div>
+  <span>{NombreUsuario}</span>
+  <button onclick="{this.clickEditarPerfil}">Editar perfil</button>
+</div>
+`)
 class Profile extends mz.widgets.BasePagelet {
-  constructor(){
-    this.startComponent `
-      <div>
-        <span>{NombreUsuario}</span>
-        <button onclick="{this.clickEditarPerfil}">Editar perfil</button>
-      </div>
-    `;
-  }
-  click_editar_perfil(e: mz.IMZComponentEvent){
+  clickEditarPerfil(e: mz.IMZComponentEvent){
      // document.location = 'profile/edit';
   }
 }
@@ -57,6 +55,9 @@ profileWidget.appendTo("body");
 
 
 ```typescript
+@Counter.Template(`
+  <span>Segundos: {Segundos}</span>
+`)
 class Counter extends mz.widgets.BasePagelet {
 
   // declaramos la propiedad 'Segundos' de la clase y la adornamos con @mz.MVCObject.proxy, 
@@ -65,7 +66,7 @@ class Counter extends mz.widgets.BasePagelet {
   Segundos: number;
 
   constructor(){
-    this.startComponent `<span>Segundos: {Segundos}</span>`;
+    super();
     this.Segundos = 0;
     setInterval(() => this.Segundos++, 1000);
   }
@@ -80,24 +81,11 @@ theCounter.appendTo("body");
 
 ```typescript
 
-@mz.Widget.RegisterComponent("back-button")
+@BackButton.RegisterComponent("back-button")
+@BackButton.Template(`
+   <button onclick="{this.click}" class="btn">Atrás</button>
+`)
 export class BackButton extends mz.Widget {
-
-    constructor(
-      rootNode: HTMLElement, 
-      attr: mz.Dictionary<any>, 
-      children: mz.IChildWidget[], 
-      extraTemplateParams: any, 
-      parentComponent: any, 
-      scope: any
-    ) {
-      super(rootNode, attr, children, extraTemplateParams, parentComponent, scope);
-      this.setUnwrapedComponent(true);
-      this.startComponent `
-        <button onclick="{this.click}" class="btn">Atrás</button>
-      `;
-    }
-
     click() {
       if (app.routeHistory.length > 1)
         history.back();
@@ -119,11 +107,11 @@ vista.appendTo("body");
 
 Se utiliza el decorador `@mz.Widget.RegisterComponent(nombreDelTag: string)` para definir el nombre del tag para este widget. Luego en otros lugares donde se utilicen templates y aparezca el tag `<back-button>` se iniciará ese componente.
 
-### Método setUnwrapedComponent(unwrap: boolean = false) 
-Se llama al método `this.setUnwrapedComponent(true)` para decirle al Widget que no tiene que envolver al elemento DOM en un tag del tipo `<back-button>`, en cambio deja al elemento que definimos en el template. En este caso `<button class="btn">Atrás</button>`. 
+### Decorator @mz.Widget.ConfigureUnwrapped
+Se decora la clase con `@mz.Widget.ConfigureUnwrapped` para decirle al Widget que no tiene que envolver al elemento DOM en un tag del tipo `<back-button>`, en cambio deja al elemento que definimos en el template. En este caso `<button class="btn">Atrás</button>`. 
 Dandonos como resultado este HTML:
 
-this.setUnwrapedComponent(**`true`**):
+Con `@mz.Widget.ConfigureUnwrapped`:
 
 ```html
   <div> 
@@ -135,7 +123,8 @@ this.setUnwrapedComponent(**`true`**):
 ````
 _* Los comentarios HTML son sólo informativos_
 
-this.setUnwrapedComponent(**`false`**) (también es el valor por defecto)
+Sin `@mz.Widget.ConfigureUnwrapped` (default)
+
 ```html
   <div> 
     <h1>Sección 2</h1>
