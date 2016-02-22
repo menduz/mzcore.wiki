@@ -32,7 +32,7 @@ File tree:
     var app = new mz.app.PageCoordinator({
       templateSelector: '.app',
       
-      pagesCollection: [ 
+      pages: [ 
         {
           "name": "index",
           "module": "modules/index",
