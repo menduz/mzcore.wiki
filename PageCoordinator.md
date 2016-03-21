@@ -36,12 +36,9 @@ File list:
         {
           "name": "index",
           "module": "modules/index",
-          "routes": [
-              {
-                  "": "index",
-                  // "route": "method_name"
-              }
-            ]
+          "routes": {
+              "": "index",
+          }
         },
         {
           "name": "messages",
