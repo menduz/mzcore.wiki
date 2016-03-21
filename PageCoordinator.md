@@ -10,7 +10,7 @@ The following example creates a simple page application with AMD modules on `mod
 - `index.html#messages` is resolved to `modules/messages.ts`
 - `index.html#messages/:MessageID` is resolved to `modules/messages.ts`
 
-File tree:  
+File list:  
 >  `index.html`  
 >  `modules/index.ts`  
 >  `modules/messages.ts`  
@@ -38,24 +38,18 @@ File tree:
           "module": "modules/index",
           "routes": [
               {
-                  "name": "index",
-                  "route": "" // href="#"
+                  "": "index",
+                  // "route": "method_name"
               }
             ]
         },
         {
           "name": "messages",
           "module": "modules/messages",
-          "routes": [
-              {
-                  "name": "message_index", // routeHandler method
-                  "route": "messages" // href="#messages"
-              },
-              {
-                  "name": "message_read", // routeHandler method
-                  "route": "messages/:MessageID" // href="#messages/1"
-              }
-          ]
+          "routes": {
+              "messages": "message_index", href="#messages"    
+              "messages/:MessageID": "message_read" // href="#messages/1"
+          }
         }
       ]
       // for code clarity, you can move this array to pages.json file
@@ -128,7 +122,9 @@ class Messages extends mz.app.Page {
   @Messages.proxy
   currentMessage: IMessage;
 
-  @mz.app.RouteName() // routes defined on PageController
+  // route name defined on PageController
+  // we are not specifying a route name, so we use the method's name 'message_index'
+  @mz.app.RouteName() 
   message_index(){
     // reload messages
     this.reloadMessages();
@@ -136,7 +132,7 @@ class Messages extends mz.app.Page {
     this.currentMessage = null;
   }
 
-  @mz.app.RouteName("message_read") // routes defined on PageController
+  @mz.app.RouteName('message_read') // route name defined on PageController
   private reloadAndPickMessage(MessageID){
     // reload messages
     this.reloadMessages()
