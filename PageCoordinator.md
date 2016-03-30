@@ -44,7 +44,7 @@ File list:
           "name": "messages",
           "module": "modules/messages",
           "routes": {
-              "messages": "message_index", href="#messages"    
+              "messages": "message_index",// href="#messages"    
               "messages/:MessageID": "message_read" // href="#messages/1"
           }
         }
